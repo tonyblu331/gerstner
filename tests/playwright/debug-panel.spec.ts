@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('Debug overlay layers', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
     await page.waitForTimeout(200)
   })
 
@@ -169,7 +169,7 @@ test.describe('Debug overlay layers', () => {
 
 test.describe('Relationship truth — passive observer', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
     await page.waitForTimeout(200)
   })
 
@@ -198,7 +198,8 @@ test.describe('Relationship truth — passive observer', () => {
         relationship: cs.getPropertyValue('--g-debug-relationship').trim(),
       }
     })
-    if (result === null) return // skip if no g-sub in playground
+    expect(result).not.toBeNull()
+    if (result === null) throw new Error('Missing reference field')
     expect(result.field).toBe('subgrid')
     expect(result.relationship).toBe('exact')
   })
@@ -211,7 +212,8 @@ test.describe('Relationship truth — passive observer', () => {
       if (!el) return null
       return getComputedStyle(el).getPropertyValue('--g-debug-relationship').trim()
     })
-    if (result === null) return // skip if no g-view-* in playground
+    expect(result).not.toBeNull()
+    if (result === null) throw new Error('Missing reference field')
     expect(result).toBe('approximate')
   })
 
@@ -221,7 +223,8 @@ test.describe('Relationship truth — passive observer', () => {
       if (!el) return null
       return getComputedStyle(el).getPropertyValue('--g-debug-relationship').trim()
     })
-    if (result === null) return // skip if no g-align-independent in playground
+    expect(result).not.toBeNull()
+    if (result === null) throw new Error('Missing reference field')
     expect(result).toBe('independent')
   })
 
@@ -235,7 +238,7 @@ test.describe('Relationship truth — passive observer', () => {
 
 test.describe('Inspector panel', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
     await page.waitForTimeout(200)
   })
 
@@ -266,7 +269,7 @@ test.describe('Inspector panel', () => {
 
 test.describe('No layout mutation', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
     await page.waitForTimeout(200)
   })
 
@@ -299,7 +302,7 @@ test.describe('No layout mutation', () => {
 
 test.describe('Debug panel mount', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
     await page.waitForTimeout(200)
   })
 

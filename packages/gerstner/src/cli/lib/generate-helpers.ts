@@ -108,10 +108,7 @@ function emitWrapHelpers(): string {
 
 function emitViewHelpers(manifest: StrideManifest): string {
   return manifest.views
-    .map(
-      (v) =>
-        `.g-view-${v.viewCols} {\n  --g-cols: ${v.viewCols};\n  --g-align-mode: approximate;\n}`,
-    )
+    .map((v) => `.g-view-${v.viewCols} {\n  --g-align-mode: approximate;\n}`)
     .join('\n\n')
 }
 

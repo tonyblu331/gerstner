@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('stress and edge cases', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
   })
 
   test('long titles in display role do not collapse layout', async ({ page }) => {
@@ -35,7 +35,7 @@ test.describe('stress and edge cases', () => {
     expect(count).toBeGreaterThan(0)
     for (let i = 0; i < count; i++) {
       const text = await chips.nth(i).textContent()
-      expect(text).not.toBe('')
+      expect(text).toBe('12')
       expect(text).not.toBeNull()
     }
   })

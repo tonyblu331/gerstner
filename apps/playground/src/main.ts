@@ -4,6 +4,7 @@ import '@gerstner/debug/debug.css'
 import { initGerstnerDebug } from '@gerstner/debug'
 import { initRouter } from './router'
 import * as showcase from './pages/showcase'
+import * as reference from './pages/reference'
 import * as article from './pages/article'
 import * as realEstate from './pages/real-estate'
 import * as nyTimes from './pages/ny-times'
@@ -43,6 +44,7 @@ initRouter(mount, nav, [
   { path: '/', label: 'Real Estate', render: realEstate.render },
   { path: '/real-estate', label: 'Real Estate', render: realEstate.render },
   { path: '/showcase', label: 'Showcase', render: showcase.render },
+  { path: '/reference', label: 'Reference', render: reference.render },
   { path: '/article', label: 'Article', render: article.render },
   { path: '/ny-times', label: 'NY Times', render: nyTimes.render },
 ])
@@ -53,8 +55,8 @@ initGerstnerDebug({
     layers: {
       cols: true,
       baseline: true,
-      rhythm: true,
-      zones: true,
+      rhythm: false,
+      zones: false,
     },
   },
 })

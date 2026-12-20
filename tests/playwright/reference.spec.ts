@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('reference scenes', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
   })
 
   test('all required phase 1 and 2 scenes render', async ({ page }) => {

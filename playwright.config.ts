@@ -8,7 +8,7 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'cd apps/playground && vp build && npx vite preview --host localhost --port 4173',
+    command: 'cd apps/playground && vp build && vp preview --host localhost --port 4173',
     url: 'http://localhost:4173',
     // Reuse a local preview when present; start one when the port is free (including CI).
     reuseExistingServer: true,
@@ -17,7 +17,7 @@ export default defineConfig({
   projects: [
     {
       name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+      use: { ...devices['Desktop Chrome'], launchOptions: { executablePath: process.env.CHROME } },
     },
     {
       name: 'firefox',

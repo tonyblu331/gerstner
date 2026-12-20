@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('rhythm and typography tokens', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
   })
 
   test('rhythm stays length based while prose stays unitless', async ({ page }) => {

@@ -53,6 +53,8 @@ export class StrideValidationError extends Error {
 }
 
 export function validateContract(input: StrideContractInput): void {
+  for (const [key, value] of Object.entries(input))
+    if (!Number.isFinite(value)) throw new StrideValidationError(key + ' must be finite')
   const {
     cols,
     gutterPx,
@@ -166,7 +168,8 @@ export interface FieldGeometry {
 // ---------------------------------------------------------------------------
 
 export function computeRawField(inlineSize: number, input: StrideContractInput): FieldGeometry {
-  const { cols, gutterPx } = input
+  const { cols } = input
+  const gutterPx = Math.min(input.gutterPx, inlineSize / Math.max(1, cols - 1))
 
   const gapTotalPx = gutterPx * (cols - 1)
   const unitRawPx = Math.max(0, (inlineSize - gapTotalPx) / cols)
@@ -204,16 +207,17 @@ export function computeShellField(
   outerInlineSize: number,
   input: StrideContractInput,
 ): FieldGeometry {
-  const { cols, gutterPx, framePx, maxInlinePx } = input
+  const { cols, framePx, maxInlinePx } = input
 
   const contentInlinePx = Math.max(0, Math.min(maxInlinePx, outerInlineSize - framePx * 2))
+  const contentStartPx = (outerInlineSize - contentInlinePx) / 2
+  const gutterPx = Math.min(input.gutterPx, contentStartPx, contentInlinePx / Math.max(1, cols - 1))
   const gapTotalPx = gutterPx * (cols - 1)
   const unitRawPx = Math.max(0, (contentInlinePx - gapTotalPx) / cols)
   const strideRawPx = unitRawPx + gutterPx
 
   const fullStartPx = 0
-  const contentStartPx = framePx
-  const contentEndPx = framePx + contentInlinePx
+  const contentEndPx = contentStartPx + contentInlinePx
   const fullEndPx = outerInlineSize
 
   const lineStartPx = Array.from({ length: cols }, (_, i) => contentStartPx + i * strideRawPx)
@@ -238,6 +242,33 @@ export function computeShellField(
 // ---------------------------------------------------------------------------
 // Gutter Anchor Validation
 // ---------------------------------------------------------------------------
+
+/** Logical distance from inline-start. Indices are one-based. */
+export function anchorPx(
+  field: FieldGeometry,
+  kind: 'column' | 'gutter',
+  index: number,
+  fraction: number,
+  offset = 0,
+): number {
+  const count = field.lineStartPx.length
+  if (
+    !Number.isInteger(index) ||
+    index < 1 ||
+    index > count - Number(kind === 'gutter') ||
+    !Number.isFinite(fraction) ||
+    fraction < 0 ||
+    fraction > 1 ||
+    !Number.isFinite(offset)
+  )
+    throw new RangeError('Invalid Stride anchor')
+  const unit = field.unitRawPx
+  return (
+    field.lineStartPx[index - 1]! +
+    (kind === 'column' ? unit * fraction : unit + (field.strideRawPx - unit) * fraction) +
+    offset
+  )
+}
 
 export function validGutterAnchors(cols: number): number[] {
   if (cols < 2) return []

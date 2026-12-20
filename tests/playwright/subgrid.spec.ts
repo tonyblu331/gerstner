@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('exact alignment path', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
   })
 
   test('g-sub child items align with the matching parent markers', async ({ page }) => {

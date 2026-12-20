@@ -78,10 +78,7 @@ function emitTw4GutterLineAliases(cols: number): string {
 
 function emitTw4ViewHelpers(manifest: StrideManifest): string {
   return manifest.views
-    .map(
-      (v) =>
-        `@utility g-view-${v.viewCols} {\n  --g-cols: ${v.viewCols};\n  --g-align-mode: approximate;\n}`,
-    )
+    .map((v) => `@utility g-view-${v.viewCols} {\n  --g-align-mode: approximate;\n}`)
     .join('\n\n')
 }
 

@@ -5,6 +5,10 @@ export default defineConfig({
     dts: true,
     format: ['esm'],
     sourcemap: true,
-    entry: ['src/cli/cli.ts'],
+    entry: {
+      cli: 'src/cli/cli.ts',
+      'stride/snapshot': 'src/stride/snapshot.ts',
+      'stride/debugManifest': 'src/stride/debugManifest.ts',
+    },
   },
 })

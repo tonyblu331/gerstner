@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('phase 1 layout contract', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
   })
 
   test('shell content stays narrower than the raw equal-column band', async ({ page }) => {

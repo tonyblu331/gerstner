@@ -43,7 +43,7 @@ export function readMetrics(scope: HTMLElement): ObserverMetrics | null {
 
   return {
     colPx: snap.derived.colUnitRawPx,
-    gutterPx: snap.authored.gutterPx,
+    gutterPx: snap.derived.strideRawPx - snap.derived.colUnitRawPx,
     stridePx: snap.derived.strideRawPx,
     framePx: snap.authored.framePx,
     frameOffsetPx,
@@ -78,7 +78,10 @@ export function syncDebugMetrics(debugRoot: HTMLElement, scope: HTMLElement): vo
     document.body.style.setProperty('--g-debug-baseline-px', `${snap.authored.baselinePx}px`)
     document.body.style.setProperty('--g-debug-rhythm-px', `${snap.derived.rhythmPx}px`)
     debugRoot.style.setProperty('--g-debug-col-px', `${snap.derived.colUnitRawPx}px`)
-    debugRoot.style.setProperty('--g-debug-gutter-px', `${snap.authored.gutterPx}px`)
+    debugRoot.style.setProperty(
+      '--g-debug-gutter-px',
+      `${snap.derived.strideRawPx - snap.derived.colUnitRawPx}px`,
+    )
     debugRoot.style.setProperty('--g-debug-stride-px', `${snap.derived.strideRawPx}px`)
     debugRoot.style.setProperty('--g-debug-frame-px', `${snap.authored.framePx}px`)
     debugRoot.style.setProperty('--g-cols', String(snap.authored.cols))

@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('honest alignment API - Phase 2 freeze', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
   })
 
   test('g-sub advertises exact mode', async ({ page }) => {

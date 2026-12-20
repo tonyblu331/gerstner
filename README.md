@@ -49,9 +49,8 @@ Gerstner is designed to be adopted incrementally. Each rung builds on the last:
 4. **Subgrid** — Use `g-sub` for exact inherited alignment inside a parent grid.
 5. **Breakout** — Use `g-content`, `g-breakout-r`, `g-breakout-l` for editorial compositions.
 6. **Density** — Use `g-tight`, `g-standard`, `g-loose` for vertical spacing presets.
-7. **Presets** — Use `.g-editorial`, `.g-marketing`, `.g-gallery` for character overrides.
 
-You don't need all seven. Most projects need 1–4.
+You don't need all six. Most projects need 1–4.
 
 ---
 
@@ -61,7 +60,7 @@ You don't need all seven. Most projects need 1–4.
 | ----------- | ----------------- | --------------------------- |
 | Vanilla CSS | `gerstner/css`    | No Tailwind, any framework  |
 | Tailwind v4 | `gerstner/tw4`    | Using Tailwind v4           |
-| Debug       | `gerstner/debug`  | Dev-time overlay (optional) |
+| Debug       | `@gerstner/debug` | Dev-time overlay (optional) |
 | Stride      | `gerstner/stride` | Raw token access only       |
 
 ---

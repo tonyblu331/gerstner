@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('zones and asymmetry', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/reference')
   })
 
   test('left breakout starts before the col-from band', async ({ page }) => {

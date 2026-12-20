@@ -4,7 +4,7 @@
   "description": "Gerstner layout system - one package, multiple surfaces",
   "license": "MIT",
   "bin": {
-    "gerstner": "./dist/cli/cli.js"
+    "gerstner": "./dist/cli.mjs"
   },
   "files": [
     "dist",
@@ -16,35 +16,28 @@
   ],
   "exports": {
     ".": {
-      "development": "./src/css/index.css",
       "default": "./dist/css/index.css"
     },
     "./css": {
-      "development": "./src/css/index.css",
       "default": "./dist/css/index.css"
     },
     "./tw4": {
-      "development": "./src/tw4/index.css",
       "default": "./dist/tw4/index.css"
     },
     "./stride": {
-      "development": "./src/stride/index.css",
       "default": "./dist/stride/index.css"
     },
     "./stride/snapshot": {
-      "types": "./src/stride/snapshot.ts",
-      "development": "./src/stride/snapshot.ts",
+      "types": "./dist/stride/snapshot.d.mts",
       "import": "./dist/stride/snapshot.mjs",
-      "default": "./src/stride/snapshot.ts"
+      "default": "./dist/stride/snapshot.mjs"
     },
     "./stride/debugManifest": {
-      "types": "./src/stride/debugManifest.ts",
-      "development": "./src/stride/debugManifest.ts",
+      "types": "./dist/stride/debugManifest.d.mts",
       "import": "./dist/stride/debugManifest.mjs",
-      "default": "./src/stride/debugManifest.ts"
+      "default": "./dist/stride/debugManifest.mjs"
     },
     "./layout": {
-      "development": "./src/css/layout-only.css",
       "default": "./dist/css/layout-only.css"
     }
   },
@@ -53,7 +46,7 @@
   },
   "scripts": {
     "build": "vp pack && npm run copy-css",
-    "copy-css": "node -e \"require('fs').cpSync('src/css', 'dist/css', {recursive:true}); require('fs').cpSync('src/tw4', 'dist/tw4', {recursive:true}); require('fs').cpSync('src/stride', 'dist/stride', {recursive:true})\"",
+    "copy-css": "node -e \"for(const dir of ['css','tw4','stride'])require('fs').cpSync('src/'+dir,'dist/'+dir,{recursive:true,filter:s=>!s.includes('__tests__')&&!s.endsWith('.ts')})\"",
     "dev": "vp pack --watch",
     "test": "vp test",
     "check": "vp check",
