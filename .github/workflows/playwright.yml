@@ -3,9 +3,8 @@ name: playwright
 on:
   pull_request:
     paths:
-      - 'packages/core/**'
+      - 'packages/gerstner/**'
       - 'packages/debug/**'
-      - 'packages/cli/**'
       - 'apps/playground/**'
       - 'tests/**'
       - 'playwright.config.*'
@@ -21,14 +20,19 @@ concurrency:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - uses: voidzero-dev/setup-vp@ca1c46663915d6c1042ae23bd39ab85718bfb0fa # v1
         with:
-          node-version: '22'
+          node-version: '24'
           cache: true
 
       - run: vp install
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npx playwright test --project=chromium --project=firefox --project=webkit
+      - name: Compare Stride with rendered tracks
+        run: |
+          for engine in chromium firefox webkit; do
+            ENGINE=$engine node tests/geometry.cjs apps/playground/dist/assets/*.css
+          done
