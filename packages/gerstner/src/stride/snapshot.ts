@@ -189,7 +189,7 @@ function resolveInputs(scope: HTMLElement): ResolvedInputs {
   const scaleRatio = parseFloat(cs.getPropertyValue('--g-scale-ratio')) || 1.25
 
   let gutterPx = resolveVarAsBlockSizePx(scope, '--g-gutter')
-  if (!(gutterPx > 0)) gutterPx = toPx(cs.getPropertyValue('--g-gutter'), rootFontPx) || 16
+  if (!(gutterPx > 0)) gutterPx = toPx(cs.getPropertyValue('--g-gutter') || '16px', rootFontPx)
 
   let framePx = resolveVarAsBlockSizePx(scope, '--g-frame')
   if (!(framePx > 0)) framePx = toPx(cs.getPropertyValue('--g-frame'), rootFontPx) || 0
@@ -336,7 +336,16 @@ let _snapshotCounter = 0
  */
 export function buildSnapshot(element: HTMLElement): GridDebugSnapshot | null {
   const rect = element.getBoundingClientRect()
-  const outerInlinePx = rect.width
+  const style = getComputedStyle(element)
+  const vertical = /^(vertical|sideways)/.test(style.writingMode)
+  const outerInlinePx =
+    (vertical ? rect.height : rect.width) -
+    [
+      'padding-inline-start',
+      'padding-inline-end',
+      'border-inline-start-width',
+      'border-inline-end-width',
+    ].reduce((sum, key) => sum + (parseFloat(style.getPropertyValue(key)) || 0), 0)
 
   if (outerInlinePx <= 0) return null
 

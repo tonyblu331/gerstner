@@ -100,7 +100,7 @@ describe('shell-12 golden fixture', () => {
   it('produces correct contentStartPx and contentEndPx', () => {
     // outerInlinePx=1440, cols=12, gutter=24, frame=64, maxWidth=1280
     // contentInline = min(1280, 1440 - 64*2) = min(1280, 1312) = 1280
-    // contentStart = 64, contentEnd = 64+1280 = 1344
+    // contentStart = (1440 - 1280) / 2 = 80, contentEnd = 1360
     const el = makeMockElement({ classes: ['g-shell'], rectWidth: 1440 })
     installGetComputedStyle({
       '--g-cols': '12',
@@ -119,8 +119,8 @@ describe('shell-12 golden fixture', () => {
 
     const snap = buildSnapshot(el)
     expect(snap).not.toBeNull()
-    expect(snap!.boundaries.contentStartPx).toBe(64)
-    expect(snap!.boundaries.contentEndPx).toBe(1344)
+    expect(snap!.boundaries.contentStartPx).toBe(80)
+    expect(snap!.boundaries.contentEndPx).toBe(1360)
     expect(snap!.boundaries.fullStartPx).toBe(0)
     expect(snap!.boundaries.fullEndPx).toBe(1440)
   })
@@ -198,8 +198,8 @@ describe('shell-12 golden fixture', () => {
     const snap = buildSnapshot(el)!
     expect(snap.lines.lineStartPx).toHaveLength(12)
     expect(snap.lines.gutterCenterPx).toHaveLength(11)
-    // First line starts at contentStart (64)
-    expect(snap.lines.lineStartPx[0]).toBe(64)
+    // First line starts at contentStart (80)
+    expect(snap.lines.lineStartPx[0]).toBe(80)
   })
 })
 

@@ -9,6 +9,14 @@ export default defineConfig({
     semi: false,
   },
 
+  resolve: {
+    alias: {
+      'gerstner/stride/snapshot': new URL(
+        './packages/gerstner/src/stride/snapshot.ts',
+        import.meta.url,
+      ).pathname,
+    },
+  },
   test: {
     exclude: ['**/node_modules/**', '**/dist/**', '**/tests/playwright/**'],
   },
@@ -30,7 +38,8 @@ export default defineConfig({
   run: {
     tasks: {
       verify: {
-        command: 'vp check',
+        command:
+          'pnpm --filter gerstner run build && pnpm --filter @gerstner/debug run build && vp check',
         env: ['CI'],
       },
       'pack:gerstner': {

@@ -1,0 +1,6 @@
+{"surface":"vanilla","browser":"158.0.8127.0","checks":9370,"failed":0,"worst":0.265625,"examples":[],"ms":587.1999999999534,"fluid":{"checks":40,"failed":0,"worst":0.07683333333332598}}
+{"surface":"tw4","browser":"158.0.8127.0","checks":9370,"failed":0,"worst":0.265625,"examples":[],"ms":443,"fluid":{"checks":40,"failed":0,"worst":0.07683333333332598}}
+{"surface":"vanilla","browser":"148.0.2","checks":9370,"failed":0,"worst":0.300048828125,"examples":[],"ms":566,"fluid":{"checks":40,"failed":0,"worst":0.08400508626300507}}
+{"surface":"tw4","browser":"148.0.2","checks":9370,"failed":0,"worst":0.300048828125,"examples":[],"ms":1145,"fluid":{"checks":40,"failed":0,"worst":0.08400508626300507}}
+{"surface":"vanilla","browser":"26.4","checks":9370,"failed":0,"worst":0.265625,"examples":[],"ms":1412,"fluid":{"checks":40,"failed":0,"worst":0.07683333333332598}}
+{"surface":"tw4","browser":"26.4","checks":9370,"failed":0,"worst":0.265625,"examples":[],"ms":1601,"fluid":{"checks":40,"failed":0,"worst":0.07683333333332598}}

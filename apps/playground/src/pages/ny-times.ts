@@ -146,7 +146,7 @@ export function render(): string {
               Responsive collapse built into stride defaults
            ════════════════════════════════════════════════════════════ -->
       <section class="g-shell nyt-main" style="--g-frame: clamp(1rem, 2vw, 1.25rem); --g-max-width: 80rem; --g-gutter: clamp(0.75rem, 1.5vw, 1rem);">
-        <div class="g g-view-6 nyt-editorial__grid">
+        <div class="g g-content g-view-6 nyt-editorial__grid">
           ${editorialCard(
             'U.S. Politics',
             'In a Stunning Reversal, Grid-Based Layouts Overtake Fixed-Width Design',

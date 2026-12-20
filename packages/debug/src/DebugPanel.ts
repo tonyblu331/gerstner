@@ -174,6 +174,7 @@ export class DebugPanel {
     // Inspector toggle
     this.inspectorToggle = document.createElement('button')
     this.inspectorToggle.className = 'g-debug-inspector-toggle'
+    this.inspectorToggle.setAttribute('data-g-inspector-toggle', '')
     this.inspectorToggle.textContent = 'inspector ▶'
     this.inspectorToggle.setAttribute('aria-label', 'Toggle field inspector')
     this.inspectorToggle.addEventListener('click', () => this.toggleInspector())
@@ -358,6 +359,7 @@ export class DebugPanel {
 
     this.inspectorEl = document.createElement('div')
     this.inspectorEl.className = 'g-debug-inspector'
+    this.inspectorEl.setAttribute('data-g-inspector', '')
     this.updateInspector()
     this.container.appendChild(this.inspectorEl)
   }

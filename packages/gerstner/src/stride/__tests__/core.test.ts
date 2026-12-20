@@ -10,6 +10,7 @@
 import { describe, expect, it } from 'vite-plus/test'
 import {
   validateContract,
+  anchorPx,
   StrideValidationError,
   computeTypeMetrics,
   computeRawField,
@@ -47,6 +48,10 @@ const DEFAULT_CONTRACT: StrideContractInput = {
 // ---------------------------------------------------------------------------
 
 describe('validateContract', () => {
+  it('rejects non-finite dimensions', () =>
+    expect(() => validateContract({ ...DEFAULT_CONTRACT, framePx: NaN })).toThrow(
+      StrideValidationError,
+    ))
   it('accepts valid contract', () => {
     expect(() => validateContract(DEFAULT_CONTRACT)).not.toThrow()
   })
@@ -458,5 +463,45 @@ describe('serializeManifest', () => {
     expect(p1.contract).toEqual(p2.contract)
     expect(p1.typeMetrics).toEqual(p2.typeMetrics)
     expect(p1.rawFieldSample).toEqual(p2.rawFieldSample)
+  })
+})
+
+describe('Logical anchors and field closure', () => {
+  it('centers capped content and supports signed offsets', () => {
+    const field = computeShellField(2100, {
+      ...DEFAULT_CONTRACT,
+      maxInlinePx: 1100,
+      cols: 2,
+      gutterPx: 20,
+    })
+    expect(anchorPx(field, 'column', 1, 1 / 3, -3)).toBe(677)
+    expect(anchorPx(field, 'gutter', 1, 5 / 8)).toBe(1052.5)
+    expect(anchorPx(field, 'column', 2, 1)).toBe(1600)
+    expect(() => anchorPx(field, 'gutter', 2, 0)).toThrow(RangeError)
+    for (const n of [NaN, Infinity, -1, 1.1])
+      expect(() => anchorPx(field, 'column', 1, n)).toThrow(RangeError)
+  })
+  it('closes the last track and keeps gutters contiguous across 4096 seeded fields', () => {
+    let seed = 101
+    const next = () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32
+    for (let i = 0; i < 4096; i++) {
+      const w = next() * 3500,
+        cols = 1 + Math.floor(next() * 32)
+      const input = {
+        ...DEFAULT_CONTRACT,
+        cols,
+        framePx: next() * 120,
+        gutterPx: next() * 50,
+        maxInlinePx: next() * 2200,
+      }
+      const field = (i % 2 ? computeRawField : computeShellField)(w, input)
+      expect(field.contentStartPx + field.contentEndPx).toBeCloseTo(w, 8)
+      expect(anchorPx(field, 'column', cols, 1)).toBeCloseTo(field.contentEndPx, 8)
+      if (cols > 1)
+        expect(anchorPx(field, 'gutter', cols - 1, 1)).toBeCloseTo(
+          anchorPx(field, 'column', cols, 0),
+          8,
+        )
+    }
   })
 })

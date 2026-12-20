@@ -2,12 +2,11 @@ import { expect, test } from '@playwright/test'
 
 test.describe('Phase 1: Responsive Stride', () => {
   test.beforeEach(async ({ page }) => {
-    page.on('console', (msg) => console.log(`BROWSER: ${msg.text()}`))
-    await page.goto('/')
+    await page.goto('/#/reference')
   })
 
   test('g-view-3 col-count collapses at narrow widths', async ({ page }) => {
-    // We target the g-view-3 container in the showcase
+    // We target the g-view-3 container in the reference scene
     const view3 = page.locator('.g.g-view-3').first()
     await expect(view3).toBeVisible()
 
@@ -28,18 +27,15 @@ test.describe('Phase 1: Responsive Stride', () => {
         width: rect.width,
         cols: style.getPropertyValue('--g-cols').trim(),
         containerType: style.containerType,
-        bg: style.backgroundColor,
       }
     })
-    console.log('Mobile debug:', debug)
 
-    // If it's red, the query triggered
-    expect(debug.bg).toBe('rgb(255, 0, 0)')
+    expect(debug.width).toBeLessThanOrEqual(480)
     expect(debug.cols).toBe('1')
   })
 
   test('g-shell columns stay 12 but tracks shrink (base behavior)', async ({ page }) => {
-    const shell = page.locator('.site-shell').first()
+    const shell = page.locator('.g-shell').first()
     await page.setViewportSize({ width: 1200, height: 800 })
 
     const colsDesktop = await shell.evaluate((node) => {

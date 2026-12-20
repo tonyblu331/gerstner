@@ -1,7 +1,7 @@
 /**
  * Gerstner CSS Helpers — Generated from Stride manifest
  *
- * Generated at: 2026-04-24T22:52:16.549Z
+ * Generated at: 2026-04-24T23:06:21.031Z
  * Contract cols: 12
  *
  * GENERATED ARTIFACT — do not edit by hand. Regenerate via: pnpm emit:manifest && pnpm emit:helpers
@@ -321,27 +321,22 @@
   }
 
   .g-view-2 {
-    --g-cols: 2;
     --g-align-mode: approximate;
   }
 
   .g-view-3 {
-    --g-cols: 3;
     --g-align-mode: approximate;
   }
 
   .g-view-4 {
-    --g-cols: 4;
     --g-align-mode: approximate;
   }
 
   .g-view-6 {
-    --g-cols: 6;
     --g-align-mode: approximate;
   }
 
   .g-view-12 {
-    --g-cols: 12;
     --g-align-mode: approximate;
   }
 

@@ -7,7 +7,7 @@
     "ready": "vp fmt && vp lint && vp run test -r && vp run build -r",
     "dev": "vp run playground#dev",
     "preview:playground": "cd apps/playground && vp preview",
-    "cli": "cd packages/gerstner && vp run build && node dist/cli/cli.js",
+    "cli": "cd packages/gerstner && vp run build && node dist/cli.mjs",
     "cli:build": "cd packages/gerstner && vp run build",
     "cli:test": "cd packages/gerstner && vp test",
     "prepare": "vp config",
@@ -17,11 +17,15 @@
     "test:generator": "cd packages/gerstner && vp test -- generator",
     "test:manifest": "cd packages/gerstner && vp test -- manifest",
     "test:parity": "cd packages/gerstner && vp test -- parity",
-    "test:cli": "cd packages/gerstner && vp test -- cli",
+    "test:cli": "vp test run packages/gerstner/src/cli tests/node",
     "test:reference": "cd packages/gerstner && vp test -- reference",
     "test:visual": "vp test:e2e -- visual",
     "test:e2e:layout": "vp test:e2e -- layout",
-    "test:e2e:debug": "vp test:e2e -- debug"
+    "test:e2e:debug": "vp test:e2e -- debug",
+    "build:cli": "pnpm run cli:build",
+    "typecheck:cli": "tsc --noEmit -p packages/gerstner/tsconfig.json",
+    "pack:cli": "pnpm run cli:build",
+    "pack:debug": "pnpm --filter @gerstner/debug run build"
   },
   "devDependencies": {
     "@playwright/test": "catalog:",

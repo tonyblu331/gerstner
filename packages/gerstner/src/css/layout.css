@@ -35,23 +35,29 @@
      Named lines [full-start], [content-start], [content-end], [full-end] for boundaries.
      col-N span helpers work correctly: span N = N columns (gap is not a track). */
   .g-shell {
-    gap: var(--g-gutter);
-    --g-content-inline: max(0px, min(var(--g-max-width), calc(100cqi - var(--g-frame) * 2)));
-    --g-gap-total: calc(var(--g-gutter) * (var(--g-cols) - 1));
+    --g-content-inline: max(0px, min(var(--g-max-width), calc(100% - var(--g-frame) * 2)));
+    --g-used-gap: min(
+      var(--g-gutter),
+      (100% - var(--g-content-inline)) / 2,
+      var(--g-content-inline) / max(1, var(--g-cols) - 1)
+    );
+    column-gap: var(--g-used-gap);
+    row-gap: var(--g-gutter);
+    --g-gap-total: calc(var(--g-used-gap) * (var(--g-cols) - 1));
     --g-col-unit-raw: max(
       0px,
       calc((var(--g-content-inline) - var(--g-gap-total)) / var(--g-cols))
     );
-    --g-stride: calc(var(--g-col-unit-raw) + var(--g-gutter));
+    --g-stride: calc(var(--g-col-unit-raw) + var(--g-used-gap));
     --g-align-mode: shell;
 
     grid-template-columns:
       [full-start]
-      minmax(calc(var(--g-frame) - var(--g-gutter)), 1fr)
+      minmax(0, 1fr)
       [content-start]
       repeat(var(--g-cols), [col] minmax(0, var(--g-col-unit-raw)))
       [content-end]
-      minmax(calc(var(--g-frame) - var(--g-gutter)), 1fr)
+      minmax(0, 1fr)
       [full-end];
   }
 
@@ -59,11 +65,13 @@
      Overrides inline size to 100cqi, recomputes derived tokens locally.
      This is NOT a duplicated derivation — it's a field override for cqi context. */
   .g {
-    gap: var(--g-gutter);
     --g-grid-inline: 100cqi;
-    --g-gap-total: calc(var(--g-gutter) * (var(--g-cols) - 1));
+    --g-used-gap: min(var(--g-gutter), 100% / max(1, var(--g-cols) - 1));
+    column-gap: var(--g-used-gap);
+    row-gap: var(--g-gutter);
+    --g-gap-total: calc(var(--g-used-gap) * (var(--g-cols) - 1));
     --g-col-unit-raw: max(0px, calc((var(--g-grid-inline) - var(--g-gap-total)) / var(--g-cols)));
-    --g-stride: calc(var(--g-col-unit-raw) + var(--g-gutter));
+    --g-stride: calc(var(--g-col-unit-raw) + var(--g-used-gap));
     --g-align-mode: raw;
 
     grid-template-columns: repeat(var(--g-cols), [col] minmax(0, 1fr));

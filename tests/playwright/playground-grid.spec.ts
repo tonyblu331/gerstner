@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 test.describe('Playground grid smoke', () => {
   test('showcase has outer g-shell and hero subgrid', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/#/showcase')
     await page.waitForTimeout(150)
     await expect(page.locator('main.g-shell').first()).toBeVisible()
     await expect(page.locator('header.g-sub.hero').first()).toBeVisible()
@@ -14,7 +14,7 @@ test.describe('Playground grid smoke', () => {
     const articleShell = page.locator('.g-shell').first()
     await expect(articleShell).toBeVisible()
 
-    await page.goto('/#/')
+    await page.goto('/#/showcase')
     await page.waitForTimeout(200)
     await expect(page.locator('main.g-shell').first()).toBeVisible()
 
@@ -25,7 +25,7 @@ test.describe('Playground grid smoke', () => {
   test('g-shell uses gap-based template (no legacy gutter track names in inline placement)', async ({
     page,
   }) => {
-    await page.goto('/')
+    await page.goto('/#/showcase')
     await page.waitForTimeout(150)
     const heroTextClasses = await page.locator('.hero-text').getAttribute('class')
     expect(heroTextClasses).toContain('col-end-8')

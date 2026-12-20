@@ -1,0 +1,177 @@
+{
+  ".": {
+    "name": "gerstner-workspace",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+      "ready": "vp fmt && vp lint && vp run test -r && vp run build -r",
+      "dev": "vp run playground#dev",
+      "preview:playground": "cd apps/playground && vp preview",
+      "cli": "cd packages/gerstner && vp run build && node dist/cli.mjs",
+      "cli:build": "cd packages/gerstner && vp run build",
+      "cli:test": "cd packages/gerstner && vp test",
+      "prepare": "vp config",
+      "sync": "syncpack fix",
+      "sync:check": "syncpack lint",
+      "test:stride": "cd packages/gerstner && vp test -- stride",
+      "test:generator": "cd packages/gerstner && vp test -- generator",
+      "test:manifest": "cd packages/gerstner && vp test -- manifest",
+      "test:parity": "cd packages/gerstner && vp test -- parity",
+      "test:cli": "cd packages/gerstner && vp test -- cli",
+      "test:reference": "cd packages/gerstner && vp test -- reference",
+      "test:visual": "vp test:e2e -- visual",
+      "test:e2e:layout": "vp test:e2e -- layout",
+      "test:e2e:debug": "vp test:e2e -- debug"
+    },
+    "devDependencies": {
+      "@playwright/test": "catalog:",
+      "syncpack": "catalog:",
+      "vite-plus": "catalog:"
+    },
+    "engines": {
+      "node": ">=22.12.0"
+    },
+    "packageManager": "pnpm@10.33.0"
+  },
+  "apps/playground": {
+    "name": "playground",
+    "version": "0.0.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+      "dev": "vp dev",
+      "build": "vp build",
+      "preview": "vp preview",
+      "check": "vp check",
+      "lint": "vp lint",
+      "fmt": "vp fmt",
+      "test": "vp test"
+    },
+    "dependencies": {
+      "@gerstner/debug": "workspace:*",
+      "@tailwindcss/vite": "catalog:",
+      "dialkit": "1.2.0",
+      "gerstner": "workspace:*",
+      "tailwindcss": "catalog:"
+    },
+    "devDependencies": {
+      "@types/node": "catalog:",
+      "vite": "catalog:",
+      "vite-plus": "catalog:"
+    }
+  },
+  "packages/debug": {
+    "name": "@gerstner/debug",
+    "version": "0.2.0",
+    "description": "Gerstner read-only debug visualizer — consumes stride truth, never computes truth",
+    "license": "MIT",
+    "files": ["dist", "README.md"],
+    "type": "module",
+    "sideEffects": ["**/*.css"],
+    "types": "./dist/index.d.mts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./observer": {
+        "types": "./dist/observer.d.mts",
+        "default": "./dist/observer.mjs"
+      },
+      "./debug.css": {
+        "default": "./dist/debug.css"
+      },
+      "./labels.json": {
+        "default": "./dist/labels.json"
+      }
+    },
+    "publishConfig": {
+      "access": "public"
+    },
+    "scripts": {
+      "build": "vp pack && npm run copy-css",
+      "copy-css": "node -e \"require('fs').cpSync('src/debug.css', 'dist/debug.css'); require('fs').cpSync('src/labels.json', 'dist/labels.json')\"",
+      "dev": "vp pack --watch",
+      "test": "vp test",
+      "check": "vp check"
+    },
+    "dependencies": {
+      "gerstner": "workspace:*"
+    },
+    "devDependencies": {
+      "@types/node": "catalog:",
+      "typescript": "catalog:",
+      "vite-plus": "catalog:"
+    }
+  },
+  "packages/gerstner": {
+    "name": "gerstner",
+    "version": "0.2.0",
+    "description": "Gerstner layout system - one package, multiple surfaces",
+    "license": "MIT",
+    "bin": {
+      "gerstner": "./dist/cli.mjs"
+    },
+    "files": ["dist", "README.md"],
+    "type": "module",
+    "sideEffects": ["**/*.css"],
+    "exports": {
+      ".": {
+        "default": "./dist/css/index.css"
+      },
+      "./css": {
+        "default": "./dist/css/index.css"
+      },
+      "./tw4": {
+        "default": "./dist/tw4/index.css"
+      },
+      "./stride": {
+        "default": "./dist/stride/index.css"
+      },
+      "./stride/snapshot": {
+        "types": "./dist/stride/snapshot.d.mts",
+        "import": "./dist/stride/snapshot.mjs",
+        "default": "./dist/stride/snapshot.mjs"
+      },
+      "./stride/debugManifest": {
+        "types": "./dist/stride/debugManifest.d.mts",
+        "import": "./dist/stride/debugManifest.mjs",
+        "default": "./dist/stride/debugManifest.mjs"
+      },
+      "./layout": {
+        "default": "./dist/css/layout-only.css"
+      }
+    },
+    "publishConfig": {
+      "access": "public"
+    },
+    "scripts": {
+      "build": "vp pack && npm run copy-css",
+      "copy-css": "node -e \"for(const dir of ['css','tw4','stride'])require('fs').cpSync('src/'+dir,'dist/'+dir,{recursive:true,filter:s=>!s.includes('__tests__')&&!s.endsWith('.ts')})\"",
+      "dev": "vp pack --watch",
+      "test": "vp test",
+      "check": "vp check",
+      "emit:manifest": "pnpm dlx tsx src/stride/emit-manifest.ts > src/stride/contract.manifest.json",
+      "emit:helpers": "pnpm dlx tsx src/cli/lib/emit-helpers.ts > src/css/helpers.css",
+      "emit:tw4": "pnpm dlx tsx src/cli/lib/emit-tw4.ts > src/tw4/helpers.css",
+      "emit:debug": "pnpm dlx tsx src/cli/lib/emit-debug.ts > ../debug/src/labels.json",
+      "emit:reference": "pnpm dlx tsx src/cli/lib/emit-reference.ts > src/reference-fixtures/metadata.json",
+      "prepublishOnly": "vp run build"
+    },
+    "dependencies": {},
+    "devDependencies": {
+      "@types/node": "catalog:",
+      "typescript": "catalog:",
+      "vite-plus": "catalog:"
+    },
+    "peerDependencies": {
+      "tailwindcss": "catalog:"
+    },
+    "peerDependenciesMeta": {
+      "tailwindcss": {
+        "optional": true
+      }
+    }
+  }
+}
