@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-tsc="$PWD/node_modules/.bin/tsc"
+tsc="$PWD/packages/gerstner/node_modules/.bin/tsc"
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 for p in gerstner debug; do

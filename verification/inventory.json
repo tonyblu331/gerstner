@@ -24,7 +24,7 @@
       "test:e2e:layout": "vp test:e2e -- layout",
       "test:e2e:debug": "vp test:e2e -- debug",
       "build:cli": "pnpm run cli:build",
-      "typecheck:cli": "tsc --noEmit -p packages/gerstner/tsconfig.json",
+      "typecheck:cli": "pnpm --filter gerstner exec tsc --noEmit -p tsconfig.json",
       "pack:cli": "pnpm run cli:build",
       "pack:debug": "pnpm --filter @gerstner/debug run build"
     },
